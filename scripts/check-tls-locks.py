@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail closed on unsupported TLS versions or registry sources in both locks."""
+"""Fail closed on unsupported TLS versions or registry sources in the application locks."""
 import pathlib
 import re
 import sys
@@ -37,7 +37,7 @@ def check(packages):
 
 if __name__ == '__main__':
     failed = False
-    for manifest in ('src-tauri', 'backend-windows'):
+    for manifest in ('src-tauri', 'backend-linux', 'backend-windows'):
         with (ROOT / manifest / 'Cargo.lock').open('rb') as lock:
             packages = tomllib.load(lock)['package']
         errors = check(packages)

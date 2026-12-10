@@ -59,12 +59,12 @@ it('randomizes the initial tip and rotates sequentially every 6500ms with a 350m
  vi.useFakeTimers(); vi.spyOn(Math,'random').mockReturnValue(.99);
  const overlay=document.createElement('div'); showStreamLoading(overlay,'cloud',{titleId:'X',name:'X'});
  const tip=overlay.querySelector<HTMLElement>('.loading-tip')!;
- expect(tip.textContent).toBe('💡 Consejo: El modo Pantalla Completa reduce la latencia de entrada y mejora la fluidez visual.');
+ expect(tip.textContent).toBe('Consejo: Prueba el modo de pantalla completa para ampliar la vista.');
  expect(overlay.textContent).toContain('CLOUD GAMING');
  vi.advanceTimersByTime(6499); expect(tip.style.opacity).not.toBe('0');
  vi.advanceTimersByTime(1); expect(tip.style.opacity).toBe('0');
- vi.advanceTimersByTime(349); expect(tip.textContent).toContain('Pantalla Completa');
- vi.advanceTimersByTime(1); expect(tip.textContent).toBe('💡 Consejo: Puedes presionar el botón Xbox (Guía) para pausar, invocar el menú rápido o salir del juego.'); expect(tip.style.opacity).toBe('1');
+ vi.advanceTimersByTime(349); expect(tip.textContent).toContain('pantalla completa');
+ vi.advanceTimersByTime(1); expect(tip.textContent).toBe('Consejo: Puedes presionar el botón Xbox (Guía) para pausar, invocar el menú rápido o salir del juego.'); expect(tip.style.opacity).toBe('1');
  vi.advanceTimersByTime(6500); expect(tip.textContent).toContain('Ethernet');
 });
 for (const reason of ['remount', 'playing', 'dispose'] as const) {

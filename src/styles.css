@@ -44,38 +44,67 @@ body {
 .screen[hidden] { display: none !important; }
 .hidden { display: none; }
 
-/* ---------- Pantalla de login ---------- */
+/* ---------- Acceso: contenido y consola, sin tarjeta flotante ---------- */
 .login-card {
-  width: min(480px, 92vw);
-  margin: auto;
-  padding: 48px 40px;
-  background: linear-gradient(160deg, var(--bg-card-2), var(--bg-card));
-  border: 1px solid var(--border-gold);
-  border-radius: 20px;
-  box-shadow:
-    0 30px 80px rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(212, 175, 55, 0.08);
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+  text-align: left;
+}
+.login-content {
+  min-width: 0;
+  align-self: center;
+  justify-self: center;
+  width: min(440px, calc(100% - 72px));
+  padding: 48px 0;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  align-items: center;
-  text-align: center;
+  gap: 16px;
+}
+.login-hardware {
+  min-height: 100vh;
+  border-left: 2px solid var(--gold);
+  background: #1c1e21 url('./assets/consoles/xbox-series-x-user-front.png') no-repeat center bottom / auto 86%;
 }
 .login-brand .eyebrow {
+  display: block;
   font: 600 0.7rem ui-monospace, "DM Mono", monospace;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   color: var(--gold-soft);
-  margin-bottom: 12px;
+  margin-bottom: 24px;
   text-transform: uppercase;
 }
 .login-brand h1 {
-  font-size: clamp(2rem, 5vw, 2.7rem);
+  font-size: clamp(3rem, 6vw, 5rem);
   letter-spacing: -0.04em;
   margin: 0;
   color: var(--text);
 }
 .login-brand h1 span { color: var(--gold); }
-.login-brand p { color: var(--text-dim); font-size: 0.86rem; margin: 8px 0 0; }
+.login-brand p { color: var(--text-dim); font-size: 1.08rem; line-height: 1.5; margin: 20px 0 0; }
+.login-content #btn-login { max-width: 400px; margin-top: 22px; color: #15130e; border-color: #d4af37; background: #d4af37; box-shadow: none; }
+.login-content #btn-login:hover { color: #15130e; border-color: #e8c968; background: #e8c968; box-shadow: none; }
+#login-session-note { max-width: 400px; margin: 0; line-height: 1.5; }
+.login-content #login-session-note,
+.login-content #login-status { color: var(--text-secondary); }
+@media (max-width: 760px) {
+  .login-card { display: flex; min-height: 100vh; }
+  .login-content { width: min(440px, calc(100% - 48px)); margin: auto; padding: 48px 0; }
+  .login-hardware { display: none; }
+  .login-brand h1 { font-size: clamp(2.8rem, 10vw, 4rem); }
+}
+@media (max-width: 760px) and (max-height: 480px) {
+  .login-content { padding-block: 24px; gap: 12px; }
+  .login-brand .eyebrow { margin-bottom: 12px; }
+  .login-brand p, .login-content #btn-login { margin-top: 12px; }
+}
 
 .btn-primary {
   width: 100%;
@@ -154,6 +183,15 @@ body {
   border-color: var(--gold-dim);
   color: var(--gold);
   background: rgba(212, 175, 55, 0.06);
+}
+.login-content #login-status {
+  margin-top: 12px;
+  padding: 0 0 0 12px;
+  border: 0;
+  border-left: 2px solid var(--gold);
+  border-radius: 0;
+  background: transparent;
+  font-size: .82rem;
 }
 
 /* Feedback de login (device code) */
@@ -669,6 +707,7 @@ html.stream-menu-open #xjaus-cursor { opacity:0; }
 @media (max-width: 800px) { .app-shell { grid-template-columns: 1fr; } .sidebar { min-height: auto; padding: 12px; border-right: 0; border-bottom: 1px solid var(--border-subtle); } .sidebar-brand, .sidebar-footer { display: none; } .sidebar-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sidebar-nav .tab { justify-content: center; padding-inline: 8px; font-size: .78rem; } .app-main { padding-inline: var(--space-4); } }
 
 .dashboard-home { display: grid; gap: var(--space-4); }
+.app-main #panel-home { padding: 0; border: 0; background: transparent; box-shadow: none; }
 .dashboard-hero { min-height: clamp(250px, 31vw, 390px); display: flex; align-items: end; padding: clamp(24px, 4vw, 48px); overflow: hidden; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: linear-gradient(90deg, rgba(5,7,9,.94) 0%, rgba(5,7,9,.64) 42%, rgba(5,7,9,.12) 78%), radial-gradient(circle at 72% 45%, rgba(213,172,72,.30), transparent 32%), url('./assets/consoles/xbox-series-x-remote-reference-gold.png') 85% center / auto 105% no-repeat, #111317; }
 .featured-hero { position: relative; isolation: isolate; background-size: cover; background-position: center; transition: background-image .28s ease; }
 .featured-controls { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
@@ -694,23 +733,21 @@ html.stream-menu-open #xjaus-cursor { opacity:0; }
 .dashboard-hero .eyebrow { color: var(--gold-bright); font-size: .75rem; font-weight: 700; letter-spacing: .18em; }
 .dashboard-hero h1 { margin: var(--space-2) 0; color: var(--text-primary); font-size: clamp(2rem, 4.1vw, 4rem); line-height: 1.05; letter-spacing: -.055em; }
 .dashboard-hero p { margin: 0; color: var(--text-secondary); font-size: clamp(.92rem, 1.2vw, 1.05rem); line-height: 1.55; }
-.dashboard-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
-.dashboard-action-card { position: relative; min-height: 132px; display: grid; align-content: center; gap: 7px; padding: 24px 56px 24px 24px; color: var(--text-primary); text-align: left; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: linear-gradient(135deg, #1e1d19, #151619); cursor: pointer; }
-.dashboard-action-card:first-child { border-color: var(--gold-muted); background: linear-gradient(135deg, rgba(213,172,72,.22), rgba(29,28,24,.96)); }
-.dashboard-action-card:hover, .dashboard-action-card:focus-visible, .dashboard-action-card.gamepad-focus:focus { border-color: var(--gold-bright); box-shadow: 0 0 0 2px rgba(213,172,72,.17); }
+.dashboard-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-block: 1px solid var(--border-subtle); }
+.dashboard-action-card { position: relative; min-height: 118px; display: grid; align-content: center; gap: 7px; padding: 20px 56px 20px 16px; color: var(--text-primary); text-align: left; border: 0; border-radius: 0; background: transparent; cursor: pointer; }
+.dashboard-action-card:first-child { border-right: 1px solid var(--border-subtle); background: transparent; }
+.dashboard-action-card:hover, .dashboard-action-card:focus-visible, .dashboard-action-card.gamepad-focus:focus { background: var(--bg-hover); box-shadow: none; }
 .dashboard-action-card strong { font-size: 1.06rem; }
 .dashboard-action-card span { color: var(--text-secondary); font-size: .88rem; line-height: 1.4; }
 .dashboard-action-card b { position: absolute; right: 24px; top: 50%; color: var(--gold-bright); font-size: 2rem; font-weight: 400; transform: translateY(-50%); }
 .dashboard-recent { padding-top: var(--space-2); }
 .dashboard-recent h2 { margin: 0 0 var(--space-2); color: var(--text-primary); font-size: 1.05rem; }
-@media (max-width: 800px) { .sidebar-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); } .dashboard-actions { grid-template-columns: 1fr; } .dashboard-hero { background-position: center, center, 125% center, center; } }
+@media (max-width: 800px) { .sidebar-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); } .dashboard-actions { grid-template-columns: 1fr; } .dashboard-action-card:first-child { border-right: 0; border-bottom: 1px solid var(--border-subtle); } .dashboard-hero { background-position: center, center, 125% center, center; } }
 @media (max-width: 520px) { .sidebar-nav .tab { font-size: .7rem; } .dashboard-hero { min-height: 270px; padding: var(--space-4); background-position: center, center, 220% center, center; } .dashboard-hero h1 { font-size: 2rem; } }
 
-/* Screen-specific hierarchy matching the reference without adding fake controls. */
-.login-screen { background: radial-gradient(55% 48% at 50% 35%, rgba(213,172,72,.12), transparent 70%), var(--bg-app); }
-.login-card { border-color: var(--border-subtle); background: linear-gradient(150deg, #17181a, #0e0f11); box-shadow: 0 30px 75px rgba(0,0,0,.58); }
-.login-brand h1 { font-size: clamp(2.5rem, 6vw, 4rem); }
-.login-brand h1::before { content: 'X'; display: inline-grid; place-items: center; width: .92em; height: .92em; margin-right: .12em; color: #0d0e10; background: var(--gold); clip-path: polygon(0 0,100% 0,69% 50%,100% 100%,0 100%,31% 50%); }
+/* Acceso: una acción, contenido a la izquierda y hardware real a la derecha. */
+.login-screen { background: var(--bg-app); }
+.login-brand h1::before { content: 'X'; display: inline-grid; place-items: center; width: .92em; height: .92em; margin-right: .12em; color: #0d0e10; background: #d4af37; clip-path: polygon(0 0,100% 0,69% 50%,100% 100%,0 100%,31% 50%); }
 .app-main #panel-cloud .panel-head, .app-main #panel-consoles .panel-head { margin-bottom: var(--space-4); }
 .app-main #cloud-container { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 18px; }
 .app-main #cloud-container .game-card { padding: 8px; background: #121315; }
@@ -812,7 +849,7 @@ html[data-focus-intensity='strong'] button:focus-visible, html[data-focus-intens
 .controller-pill::before { content: '🎮'; margin-right: 6px; font-size: .8rem; }
 /* --- Foco de mando vs sección seleccionada: cursor dorado brillante --- */
 .gamepad-focus:focus { outline: 3px solid var(--gold-bright, #e8c56a); outline-offset: 4px; box-shadow: 0 0 0 2px #0a0a0a, 0 0 16px rgba(212,175,55,.30); }
-.stream-menu { right: clamp(24px, 5vw, 84px); left: auto; top: 50%; width: min(390px, calc(100vw - 48px)); min-width: 0; padding: 0; border-color: rgba(232,197,106,.55); border-radius: 14px; background: rgba(13,14,16,.94); transform: translateY(-50%); box-shadow: 0 20px 70px rgba(0,0,0,.62); overflow: hidden; }
+.stream-menu { right: clamp(24px, 5vw, 84px); left: auto; inset-block: 0; margin-block: auto; height: fit-content; max-height: calc(100dvh - 32px); width: min(390px, calc(100vw - 48px)); min-width: 0; padding: 0; border-color: rgba(232,197,106,.55); border-radius: 14px; background: rgba(13,14,16,.94); box-shadow: 0 20px 70px rgba(0,0,0,.62); overflow: auto; }
 .stream-menu-head { display: flex; align-items: center; gap: 10px; padding: 15px 18px; border-bottom: 1px solid var(--border-subtle); background: rgba(212,175,55,.05); }
 .stream-menu-badge { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #3a3a3d, #141416); color: var(--text-primary); font-size: .8rem; font-weight: 700; }
 .stream-menu-head h2 { flex: 1; display: block; margin: 0; color: var(--text-primary); font-size: 1rem; }
@@ -863,11 +900,6 @@ html[data-system-theme='light'] {
 html[data-system-theme='light'] body,
 html[data-system-theme='light'] #dashboard,
 html[data-system-theme='light'] #login-screen { color: var(--text-primary); background-color: var(--bg-app); }
-html[data-system-theme='light'] .login-card {
-  border-color: var(--border-subtle);
-  background: linear-gradient(150deg, var(--bg-surface-raised), var(--bg-surface));
-  box-shadow: 0 18px 48px rgba(24, 22, 16, .14);
-}
 html[data-system-theme='light'] .btn-primary {
   color: #211f1a;
   border-color: #9b7b33;
@@ -912,10 +944,11 @@ html[data-system-theme='light'] .setting-row select { background: var(--bg-surfa
 html[data-system-theme='light'] .dashboard-action-card,
 html[data-system-theme='light'] .dashboard-action-card:first-child {
   color: var(--text-primary);
-  border-color: var(--border-subtle);
-  background: linear-gradient(135deg, var(--bg-surface-raised), var(--bg-surface));
+  background: transparent;
 }
-html[data-system-theme='light'] .dashboard-action-card:first-child { border-color: var(--gold-muted); }
+html[data-system-theme='light'] .dashboard-action-card:hover,
+html[data-system-theme='light'] .dashboard-action-card:focus-visible,
+html[data-system-theme='light'] .dashboard-action-card.gamepad-focus:focus { background: var(--bg-hover); }
 html[data-system-theme='light'] .dashboard-hero h1,
 html[data-system-theme='light'] .dashboard-hero p { color: #fff; }
 html[data-system-theme='light'] .dashboard-hero .eyebrow { color: #f2d67f; }

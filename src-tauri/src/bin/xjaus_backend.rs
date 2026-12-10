@@ -55,9 +55,11 @@ mod wake;
 #[path = "../windows_fs.rs"]
 mod windows_fs;
 
-#[cfg(all(windows, test))]
+// Shared tests call Tauri's runtime from the GUI crate; standalone sidecar
+// crates instead run those same tests on Tokio without pulling in Tauri.
+#[cfg(test)]
 extern crate self as tauri;
-#[cfg(all(windows, test))]
+#[cfg(test)]
 pub mod async_runtime {
     pub fn block_on<F: std::future::Future>(future: F) -> F::Output {
         tokio::runtime::Builder::new_current_thread()

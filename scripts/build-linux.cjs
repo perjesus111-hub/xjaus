@@ -13,10 +13,10 @@ if (tls.status !== 0) process.exit(tls.status || 1);
 const remapFlags = ['--remap-path-prefix=' + os.homedir() + '=/build'];
 if (process.env.RUSTFLAGS) remapFlags.unshift(process.env.RUSTFLAGS);
 // Keep the frontend in dist/ and installer output in release/linux/.
-const result = spawnSync('cargo', ['build', '--manifest-path', 'src-tauri/Cargo.toml', '--bin', 'xjaus_backend', '--release', '--locked', '-j', '8'], { cwd: root, stdio: 'inherit', env: { ...process.env, RUSTFLAGS: remapFlags.join(' ') } });
+const result = spawnSync('cargo', ['build', '--manifest-path', 'backend-linux/Cargo.toml', '--target', 'x86_64-unknown-linux-gnu', '--target-dir', 'backend-linux/target', '--bin', 'xjaus_backend', '--release', '--locked', '-j', '8'], { cwd: root, stdio: 'inherit', env: { ...process.env, RUSTFLAGS: remapFlags.join(' ') } });
 if (result.error) throw result.error;
 if (result.status !== 0) process.exit(result.status || 1);
-const binary = path.join(root, 'src-tauri/target/release/xjaus_backend');
+const binary = path.join(root, 'backend-linux/target/x86_64-unknown-linux-gnu/release/xjaus_backend');
 const header = fs.readFileSync(binary).subarray(0, 20);
 if (header.toString('hex', 0, 4) !== '7f454c46' || header[4] !== 2 || header.readUInt16LE(18) !== 62) throw new Error('Expected a Linux x86-64 ELF sidecar');
 const binaryText = fs.readFileSync(binary);

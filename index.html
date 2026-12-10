@@ -12,15 +12,18 @@
 <body>
   <section id="login-screen" class="screen login-screen">
     <main class="login-card">
-      <div class="login-brand">
-        <span class="eyebrow">REMOTE PLAY · XCLOUD</span>
-        <h1><span>XJAUS</span></h1>
-        <p class="muted" data-i18n="tagline">Tu consola y la nube de Xbox.</p>
+      <div class="login-content">
+        <div class="login-brand">
+          <span class="eyebrow">REMOTE PLAY · XCLOUD</span>
+          <h1><span>XJAUS</span></h1>
+          <p class="muted" data-i18n="tagline">Tu consola y la nube de Xbox.</p>
+        </div>
+        <button id="btn-login" class="btn-primary btn-full" type="button" aria-describedby="login-session-note" data-i18n="signInXbox">Iniciar sesión con Xbox</button>
+        <p id="login-session-note" class="muted" data-i18n="loginSessionNote">Debes iniciar sesión de nuevo cada vez que abras XJAUS.</p>
+        <div id="login-feedback" class="login-feedback" aria-live="polite" hidden></div>
+        <span id="login-status" class="status small" data-state="off" data-i18n="noSession">Sin sesión</span>
       </div>
-      <button id="btn-login" class="btn-primary btn-full" type="button" aria-describedby="login-session-note" data-i18n="signInXbox">Iniciar sesión con Xbox</button>
-      <p id="login-session-note" class="muted" data-i18n="loginSessionNote">Debes iniciar sesión de nuevo cada vez que abras XJAUS.</p>
-      <div id="login-feedback" class="login-feedback" aria-live="polite" hidden></div>
-      <span id="login-status" class="status small" data-state="off" data-i18n="noSession">Sin sesión</span>
+      <div class="login-hardware" aria-hidden="true"></div>
     </main>
   </section>
   <section id="dashboard" class="screen dashboard" hidden>

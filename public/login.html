@@ -12,6 +12,7 @@
     p { margin: 0 0 24px; color: #9ba3b1; font-size: 1rem; }
     .spinner { width: 40px; height: 40px; border: 3px solid #2a2f3c; border-top: 3px solid #7784ba; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 16px; }
     @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
   </style>
 </head>
 <body>
