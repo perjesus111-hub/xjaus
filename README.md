@@ -6,7 +6,8 @@ XJAUS is an independent desktop client for Xbox Cloud Gaming and Xbox Remote Pla
 
 ## Navigation
 
-- [1.2.4 status](#124-status)
+- [v1.2.5 status](#v125-status)
+- [Screenshots](#screenshots)
 - [Releases and downloads](#releases-and-downloads)
 - [Platform matrix](#platform-matrix)
 - [Source and validation](#source-and-validation)
@@ -15,19 +16,33 @@ XJAUS is an independent desktop client for Xbox Cloud Gaming and Xbox Remote Pla
 - [License and acknowledgments](#license-and-acknowledgments)
 - [Disclaimer](#disclaimer)
 
-> **v1.2.5 is in validation.** Linux and Windows packages are being prepared. See the [changelog](CHANGELOG.md#125---unreleased) for changes and test coverage. The latest public download remains v1.2.4.
+> **[Download XJAUS v1.2.5](https://github.com/perjesus111-hub/xjaus/releases/tag/v1.2.5)** for Linux and Windows. See the [changelog](CHANGELOG.md#125---2026-12-10).
 
-## 1.2.4 status
+## v1.2.5 status
 
-- **State:** Released v1.2.4 (2026-11-23). Linux packages published; Windows installers configured but not natively validated.
+- **State:** Released December 10, 2026, with installers for Linux x86-64 and Windows x64.
 - **Targets:** Linux x86-64 (AppImage, RPM, DEB) and Windows x64 (NSIS EXE, MSI). Configured targets are not tested-platform guarantees.
 - **Authentication:** In-memory only; restarting requires interactive sign-in. Sign-out invalidates local auth and attempts legacy cleanup without claiming server-side revocation. See [Privacy](PRIVACY.md).
 - **Streaming:** Gamepad navigation, favorites, optional diagnostics. Resolution up to 1440p, 15–45 Mbps, codec preferences are requests, not measured outcomes. Hardware decoding depends on negotiated stream, runtime, and driver.
 - **Linux sandbox:** Do not use `--no-sandbox` to work around an unavailable user-namespace check. AppImage differential updates (`.zsync`) are disabled for distribution.
 
+## Screenshots
+
+XJAUS v1.2.5 on Linux. The sign-in screen was captured while signed out. Home and Settings show the released interface with demonstration data.
+
+![XJAUS Home view showing a demonstration game](./docs/screenshots/v1.2.5/home.png)
+
+[Sign-in screen](./docs/screenshots/v1.2.5/sign-in.png) · [Settings](./docs/screenshots/v1.2.5/settings.png)
+
 ## Releases and downloads
 
-### Latest published release: v1.2.4
+### Latest published release: v1.2.5
+
+- **Linux x86-64:** [AppImage](https://github.com/perjesus111-hub/xjaus/releases/download/v1.2.5/XJAUS-1.2.5-x86_64.AppImage) · [RPM](https://github.com/perjesus111-hub/xjaus/releases/download/v1.2.5/XJAUS-1.2.5-linux-x86_64.rpm) · [DEB](https://github.com/perjesus111-hub/xjaus/releases/download/v1.2.5/XJAUS-1.2.5-linux-amd64.deb)
+- **Windows x64:** [EXE](https://github.com/perjesus111-hub/xjaus/releases/download/v1.2.5/XJAUS-1.2.5-win-x64-setup.exe) · [MSI](https://github.com/perjesus111-hub/xjaus/releases/download/v1.2.5/XJAUS-1.2.5-win-x64-setup.msi) (unsigned)
+- **Checksums and AppImage sources:** [SHA256SUMS](https://github.com/perjesus111-hub/xjaus/releases/download/v1.2.5/SHA256SUMS) · [Release files](https://github.com/perjesus111-hub/xjaus/releases/tag/v1.2.5)
+
+### Previous release: v1.2.4
 
 - **GitHub Release:** [v1.2.4](https://github.com/perjesus111-hub/xjaus/releases/tag/v1.2.4) (2026-11-23)
 - **Artifacts (Linux x86-64):**
@@ -60,10 +75,10 @@ XJAUS is an independent desktop client for Xbox Cloud Gaming and Xbox Remote Pla
 
 | Platform | Artifacts | CI build verified | Local QA | Signed | Notes |
 |----------|-----------|-------------------|----------|--------|-------|
-| Linux x86-64 | AppImage, RPM, DEB | ✅ Yes (c862733) | ✅ FUSE direct mount + DEB/RPM install & launch in QEMU VMs (Debian/Fedora) | ❌ No | Static type-2 AppImage runtime; sandbox enforced; no `.zsync` |
-| Windows x64 | NSIS EXE, MSI | ✅ Source build & tests | ❌ No (Wine smoke-test only) | ❌ No | Separate Cargo manifest (`backend-windows`); no native installer validation |
+| Linux x86-64 | AppImage, RPM, DEB | Yes | RPM/DEB: installed and launched in disposable environments. AppImage: FUSE mount and extract-and-run tested separately. | No | No .zsync |
+| Windows x64 | NSIS EXE, MSI | Yes | The released installers were tested in Wine; an earlier build was tested on native Windows. | No | Separate Cargo manifest (backend-windows) |
 
-**Honest status:** Linux FUSE/DEB/RPM build passed CI in commit `c862733` (CI run 45055705437). Local packaging verified FUSE mount, DEB/RPM install and app launch in QEMU VMs (Debian 13/Fedora 44). Windows NSIS/MSI compile and pass source tests but have **no native Windows QA and no signature**. Do not claim native Windows validation.
+The [publishing workflow](https://github.com/perjesus111-hub/xjaus/actions/runs/48593912250) verified all eight public files against their SHA-256 digests.
 
 ## Source and validation
 
@@ -81,14 +96,14 @@ Packaging is separate from source validation and does not authorize running or d
 | Check | Linux (ubuntu-24.04) | Windows (windows-2025) |
 |-------|---------------------|------------------------|
 | Version metadata | ✅ | ✅ |
-| Frontend tests (Vitest 337) | ✅ | ✅ |
+| Frontend tests (Vitest) | ✅ | ✅ |
 | Electron tests (56) | ✅ | ✅ |
 | Linux backend (Rust) | ✅ | — |
 | Windows backend (Rust) | — | ✅ |
 | Packaging simulation | ✅ (synthetic) | — |
 | Release simulation | ✅ (synthetic) | — |
 
-**Latest CI run:** [45055705437](https://github.com/perjesus111-hub/xjaus/actions/runs/45055705437) — all 4 jobs PASS.
+**Latest CI run:** [48589053474](https://github.com/perjesus111-hub/xjaus/actions/runs/48589053474) — all 4 jobs PASS.
 
 ## Support and contribution
 

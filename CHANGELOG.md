@@ -4,7 +4,7 @@ All notable changes to XJAUS are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 versions follow [Semantic Versioning](https://semver.org/).
 
-## [1.2.5] - Unreleased
+## [1.2.5] - 2026-12-10
 
 ### Changed
 
@@ -12,11 +12,11 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Isolate Linux sidecar packaging dependencies and add pinned offline build and native packaging tooling.
 - Align application version to 1.2.5 across npm, Tauri, and the Rust sidecar manifests and locks.
 
-### Candidate packages and validation
+### Published packages and validation
 
-- Linux x86-64 candidates: AppImage, RPM and DEB. RPM and DEB were installed and opened in disposable Fedora/Debian environments; AppImage opened on Fedora using extract-and-run.
-- Windows x64 candidates: NSIS EXE and MSI. Both installed and opened in separate Wine tests; this does not establish native Windows compatibility.
-- [Source validation](https://github.com/perjesus111-hub/xjaus/actions/runs/48467148799) passed for the integrated candidate. Signing, release approval and publication are pending.
+- Linux x86-64: AppImage, RPM and DEB. RPM and DEB were installed and opened in disposable Fedora/Debian environments; AppImage opened on Fedora using extract-and-run.
+- Windows x64 (unsigned): NSIS EXE and MSI. Both installed and opened in separate Wine tests; this does not establish native Windows compatibility.
+- [Source validation](https://github.com/perjesus111-hub/xjaus/actions/runs/48467148799) passed for the integrated candidate. The [public release](https://github.com/perjesus111-hub/xjaus/releases/tag/v1.2.5) includes both AppImage source archives and SHA256SUMS. The [publishing workflow](https://github.com/perjesus111-hub/xjaus/actions/runs/48593912250) downloaded and verified all eight public files.
 
 ## [1.2.4] - 2026-11-23
 

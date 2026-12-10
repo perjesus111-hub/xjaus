@@ -6,7 +6,8 @@ Cliente de escritorio independiente para Xbox Cloud Gaming y Xbox Remote Play. E
 
 ## Navegación
 
-- [Estado 1.2.4](#estado-124)
+- [Estado de v1.2.5](#estado-de-v125)
+- [Capturas de pantalla](#capturas-de-pantalla)
 - [Publicaciones y descargas](#publicaciones-y-descargas)
 - [Matriz de plataformas](#matriz-de-plataformas)
 - [Código y validación](#código-y-validación)
@@ -15,19 +16,33 @@ Cliente de escritorio independiente para Xbox Cloud Gaming y Xbox Remote Play. E
 - [Licencia y créditos](#licencia-y-créditos)
 - [Descargo de responsabilidad](#descargo-de-responsabilidad)
 
-> **La v1.2.5 está en validación.** Se preparan paquetes para Linux y Windows. Consulta el [registro de cambios](CHANGELOG.md#125---unreleased) para ver las novedades y las pruebas. La última descarga pública sigue siendo v1.2.4.
+> **[Descargar XJAUS v1.2.5](https://github.com/perjesus111-hub/xjaus/releases/tag/v1.2.5)** para Linux y Windows. Consulta el [registro de cambios](CHANGELOG.md#125---2026-12-10).
 
-## Estado 1.2.4
+## Estado de v1.2.5
 
-- **Estado:** Publicada v1.2.4 (2026-11-23). Paquetes Linux publicados; instaladores Windows configurados pero no validados nativamente.
+- **Estado:** Publicada el 10 de diciembre de 2026, con instaladores para Linux x86-64 y Windows x64.
 - **Destinos:** Linux x86-64 (AppImage, RPM, DEB) y Windows x64 (EXE NSIS, MSI). Los destinos configurados no son garantías de plataforma probada.
 - **Autenticación:** Solo en memoria; reiniciar requiere inicio de sesión interactivo. Cerrar sesión invalida la autenticación local e intenta limpieza de credenciales antiguas sin afirmar revocación en servidor. Ver [Privacidad](PRIVACY.md).
 - **Transmisión:** Navegación con mando, favoritos, diagnóstico opcional. Hasta 1440p, 15–45 Mbps y preferencias de códec son peticiones, no resultados medidos. La decodificación de hardware depende de la transmisión negociada, el entorno y el controlador.
 - **Sandbox Linux:** No uses `--no-sandbox` para evadir una comprobación de user-namespace no disponible. Las actualizaciones diferenciales de AppImage (`.zsync`) están deshabilitadas para distribución.
 
+## Capturas de pantalla
+
+Interfaz de XJAUS v1.2.5 en Linux. La pantalla de acceso se capturó sin iniciar sesión. Inicio y Configuración muestran la interfaz de la versión publicada con datos de demostración.
+
+![Pantalla de Inicio de XJAUS con un juego de demostración](./docs/screenshots/v1.2.5/home.png)
+
+[Inicio de sesión](./docs/screenshots/v1.2.5/sign-in.png) · [Configuración](./docs/screenshots/v1.2.5/settings.png)
+
 ## Publicaciones y descargas
 
-### Última versión publicada: v1.2.4
+### Última versión publicada: v1.2.5
+
+- **Linux x86-64:** [AppImage](https://github.com/perjesus111-hub/xjaus/releases/download/v1.2.5/XJAUS-1.2.5-x86_64.AppImage) · [RPM](https://github.com/perjesus111-hub/xjaus/releases/download/v1.2.5/XJAUS-1.2.5-linux-x86_64.rpm) · [DEB](https://github.com/perjesus111-hub/xjaus/releases/download/v1.2.5/XJAUS-1.2.5-linux-amd64.deb)
+- **Windows x64:** [EXE](https://github.com/perjesus111-hub/xjaus/releases/download/v1.2.5/XJAUS-1.2.5-win-x64-setup.exe) · [MSI](https://github.com/perjesus111-hub/xjaus/releases/download/v1.2.5/XJAUS-1.2.5-win-x64-setup.msi) (sin firma digital)
+- **Verificación y fuentes del AppImage:** [SHA256SUMS](https://github.com/perjesus111-hub/xjaus/releases/download/v1.2.5/SHA256SUMS) · [Archivos de la versión](https://github.com/perjesus111-hub/xjaus/releases/tag/v1.2.5)
+
+### Versión previa: v1.2.4
 
 - **GitHub Release:** [v1.2.4](https://github.com/perjesus111-hub/xjaus/releases/tag/v1.2.4) (2026-11-23)
 - **Artefactos (Linux x86-64):**
@@ -60,10 +75,10 @@ Cliente de escritorio independiente para Xbox Cloud Gaming y Xbox Remote Play. E
 
 | Plataforma | Artefactos | Build verificado en CI | QA local | Firmado | Notas |
 |------------|------------|------------------------|----------|---------|-------|
-| Linux x86-64 | AppImage, RPM, DEB | ✅ Sí (c862733) | ✅ Montaje FUSE directo + instalación y arranque DEB/RPM en VMs QEMU (Debian/Fedora) | ❌ No | Runtime AppImage type-2 estático; sandbox obligatorio; sin `.zsync` |
-| Windows x64 | EXE NSIS, MSI | ✅ Build y tests fuente | ❌ No (solo Wine smoke-test) | ❌ No | Manifiesto Cargo separado (`backend-windows`); sin validación de instalador nativo |
+| Linux x86-64 | AppImage, RPM, DEB | Sí | RPM/DEB: instalación y arranque en entornos desechables. AppImage: montaje FUSE y arranque por extracción en pruebas separadas. | No | Sin .zsync |
+| Windows x64 | EXE NSIS, MSI | Sí | Instaladores publicados probados en Wine; una compilación previa se probó en Windows nativo. | No | Manifiesto Cargo separado (backend-windows) |
 
-**Estado honesto:** Linux FUSE/DEB/RPM build pasó CI en commit `c862733` (CI run 45055705437). Empaquetado local verificado montaje FUSE, instalación DEB/RPM y arranque de la app en VMs QEMU (Debian 13/Fedora 44). Instaladores Windows NSIS/MSI compilan y pasan tests de fuente pero **no tienen QA nativo Windows ni firma**. No afirmar validación nativa Windows.
+El [flujo de publicación](https://github.com/perjesus111-hub/xjaus/actions/runs/48593912250) cotejó los ocho archivos públicos con sus sumas SHA-256.
 
 ## Código y validación
 
@@ -81,14 +96,14 @@ Empaquetar es separado de la validación de fuente y no autoriza ejecutar ni dis
 | Control | Linux (ubuntu-24.04) | Windows (windows-2025) |
 |---------|---------------------|------------------------|
 | Metadatos de versión | ✅ | ✅ |
-| Tests frontend (Vitest 337) | ✅ | ✅ |
+| Tests frontend (Vitest) | ✅ | ✅ |
 | Tests Electron (56) | ✅ | ✅ |
 | Backend Linux (Rust) | ✅ | — |
 | Backend Windows (Rust) | — | ✅ |
 | Simulación empaquetado | ✅ (sintética) | — |
 | Simulación release | ✅ (sintética) | — |
 
-**Última ejecución CI:** [45055705437](https://github.com/perjesus111-hub/xjaus/actions/runs/45055705437) — los 4 jobs PASAN.
+**Última ejecución CI:** [48589053474](https://github.com/perjesus111-hub/xjaus/actions/runs/48589053474) — los 4 jobs PASAN.
 
 ## Soporte y contribución
 
