@@ -15,6 +15,8 @@ Cliente de escritorio independiente para Xbox Cloud Gaming y Xbox Remote Play. E
 - [Licencia y créditos](#licencia-y-créditos)
 - [Descargo de responsabilidad](#descargo-de-responsabilidad)
 
+> **La v1.2.5 está en validación.** Se preparan paquetes para Linux y Windows. Consulta el [registro de cambios](CHANGELOG.md#125---unreleased) para ver las novedades y las pruebas. La última descarga pública sigue siendo v1.2.4.
+
 ## Estado 1.2.4
 
 - **Estado:** Publicada v1.2.4 (2026-11-23). Paquetes Linux publicados; instaladores Windows configurados pero no validados nativamente.

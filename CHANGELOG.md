@@ -12,6 +12,12 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Isolate Linux sidecar packaging dependencies and add pinned offline build and native packaging tooling.
 - Align application version to 1.2.5 across npm, Tauri, and the Rust sidecar manifests and locks.
 
+### Candidate packages and validation
+
+- Linux x86-64 candidates: AppImage, RPM and DEB. RPM and DEB were installed and opened in disposable Fedora/Debian environments; AppImage opened on Fedora using extract-and-run.
+- Windows x64 candidates: NSIS EXE and MSI. Both installed and opened in separate Wine tests; this does not establish native Windows compatibility.
+- [Source validation](https://github.com/perjesus111-hub/xjaus/actions/runs/48467148799) passed for the integrated candidate. Signing, release approval and publication are pending.
+
 ## [1.2.4] - 2026-11-23
 
 ### Changed
