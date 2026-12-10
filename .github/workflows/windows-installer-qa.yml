@@ -1,7 +1,7 @@
 name: Windows installer QA (no publication)
 on:
   push:
-    branches: [release/v1.2.5-notes-and-qa]
+    branches: [release/v1.2.5-windows-license-qa]
   workflow_dispatch:
 
 permissions:
@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: 7e03188a499261fef503a1f223feea091a0bb6a5
+          ref: 636db05657f07be6914c93a0a98e12a3c9edbb61
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
@@ -81,6 +81,13 @@ jobs:
             }
             if ($proc.ExitCode -ne 0) { throw "Installer exit $($proc.ExitCode): $Path" }
           }
+          function Test-ProjectLicense($Path) {
+            $expected = (Get-FileHash LICENSE -Algorithm SHA256).Hash
+            $file = Join-Path (Split-Path $Path) 'resources\LICENSE'
+            if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Missing XJAUS license: $file" }
+            if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $expected) { throw "Wrong XJAUS license: $file" }
+            Write-Host "Original XJAUS project license verified: $file"
+          }
           function Test-Window($Path) {
             $probe = Start-Process -FilePath $Path -PassThru
             try {
@@ -108,6 +115,7 @@ jobs:
           )
           $installed = @($msiPaths | Where-Object { Test-Path $_ })
           if ($installed.Count -ne 1) { throw 'Cannot identify the MSI installed executable' }
+          Test-ProjectLicense $installed[0]
           Test-Window $installed[0]
           Run-Installer msiexec.exe ('/x "' + $msi + '" /qn /norestart')
           if (Test-Path $installed[0]) { throw 'MSI uninstall left its executable' }
@@ -115,4 +123,5 @@ jobs:
           Run-Installer $exe "/S /D=$dest"
           $app = Join-Path $dest 'XJAUS.exe'
           if (-not (Test-Path $app)) { throw 'NSIS did not install XJAUS.exe' }
+          Test-ProjectLicense $app
           Test-Window $app
