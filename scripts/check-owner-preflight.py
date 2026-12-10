@@ -6,6 +6,7 @@ import re
 import sys
 
 NAMES = {
+    "XJAUS-1.2.5-AppImage-library-sources.tar.gz",
     "XJAUS-1.2.5-linux-amd64.deb",
     "XJAUS-1.2.5-linux-x86_64.rpm",
     "XJAUS-1.2.5-x86_64.AppImage",

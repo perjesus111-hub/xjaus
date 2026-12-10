@@ -1,3 +1,3 @@
 # XJAUS v1.2.5 owner preflight
 This step checks the identity of a candidate inventory from protected main inside the existing xjaus-release environment. It does not upload or authorize any binaries. The owner uses Review deployments in GitHub, not an unverified chat approval or a separate external reviewer. This preflight does not replace the production signing/publication rules or claim full redistribution clearance.
-The pinned inventory lists five installers plus the matching AppImage runtime source/relink bundle. Existing Linux payload build attribution stays with its original commit. The separate application shared-library sources/notices still need to be bundled and bound before production.
+The pinned inventory lists five installers plus two AppImage source bundles (bootstrap runtime/relink materials and bundled library sources/notices). Existing Linux payload build attribution stays with its original commit.

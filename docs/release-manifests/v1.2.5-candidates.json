@@ -3,6 +3,12 @@
   "status": "candidate-inventory-only",
   "assets": [
     {
+      "name": "XJAUS-1.2.5-AppImage-library-sources.tar.gz",
+      "size": 2849010,
+      "sha256": "0b0a492d2d3f979b38bdd0f771a655831b0e977d079c8af9a753936cad7b03b5",
+      "applicationBuildCommit": null
+    },
+    {
       "name": "XJAUS-1.2.5-AppImage-runtime-source-and-relink.tar.gz",
       "size": 104593142,
       "sha256": "48f946f2bb8c036b06caa7effe40ab7116374f5902bb4f84bc67f4680cdf5c4c",
