@@ -1,0 +1,28 @@
+name: XJAUS v1.2.5 owner preflight (no publication)
+on:
+  workflow_dispatch:
+    inputs:
+      manifest_sha256:
+        description: 'SHA-256 of the candidate inventory in this commit'
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: xjaus-v125-owner-preflight
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.repository == 'perjesus111-hub/xjaus' && github.ref == 'refs/heads/main' && github.ref_protected
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: xjaus-release
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Verify the inventory identity
+        env:
+          EXPECTED_MANIFEST: ${{ inputs.manifest_sha256 }}
+        run: |
+          python3 scripts/check-owner-preflight.py "$EXPECTED_MANIFEST" docs/release-manifests/v1.2.5-candidates.json
