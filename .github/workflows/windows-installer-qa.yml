@@ -30,12 +30,33 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $known = @('C:\mingw64\bin', 'C:\msys64\mingw64\bin')
-          $available = @($known | Where-Object { Test-Path (Join-Path $_ 'x86_64-w64-mingw32-gcc.exe') })
-          if ($available.Count -gt 0) {
-            $available[0] | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
-          } elseif (-not (Get-Command x86_64-w64-mingw32-gcc -ErrorAction SilentlyContinue)) {
-            throw 'MinGW GNU target toolchain not found'
+          $onPath = Get-Command x86_64-w64-mingw32-gcc.exe -CommandType Application -ErrorAction SilentlyContinue
+          if ($onPath) { $known += (Split-Path $onPath.Source) }
+          $bins = @($known | Select-Object -Unique | Where-Object {
+            (Test-Path (Join-Path $_ 'x86_64-w64-mingw32-gcc.exe')) -and
+            ((Test-Path (Join-Path $_ 'x86_64-w64-mingw32-objdump.exe')) -or
+             (Test-Path (Join-Path $_ 'objdump.exe')))
+          })
+          if ($bins.Count -eq 0) { throw 'MinGW GCC and GNU objdump not found together' }
+          $bin = $bins[0]
+          $gcc = Join-Path $bin 'x86_64-w64-mingw32-gcc.exe'
+          $objdump = Join-Path $bin 'x86_64-w64-mingw32-objdump.exe'
+          $compat = Join-Path $env:RUNNER_TEMP 'xjaus-mingw-compat'
+          $env:PATH = "$bin;$env:PATH"
+          $bin | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+          if (-not (Test-Path $objdump)) {
+            New-Item -ItemType Directory -Force -Path $compat | Out-Null
+            $objdump = Join-Path $compat 'x86_64-w64-mingw32-objdump.exe'
+            Copy-Item -LiteralPath (Join-Path $bin 'objdump.exe') -Destination $objdump
+            $compat | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
           }
+          $target = & $gcc -dumpmachine
+          if ($LASTEXITCODE -ne 0 -or $target -ne 'x86_64-w64-mingw32') { throw "Unexpected GCC target: $target" }
+          $version = & $objdump --version
+          if ($LASTEXITCODE -ne 0 -or $version[0] -notmatch 'GNU objdump') { throw 'Cannot execute GNU objdump' }
+          & $objdump -p $gcc | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'GNU objdump failed to inspect a PE executable' }
+          Write-Host "$($version[0]); GCC target $target"
       - name: Build candidate installers locally on the Windows runner
         shell: pwsh
         run: |
