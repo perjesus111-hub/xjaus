@@ -1,0 +1,29 @@
+name: Publish XJAUS v1.2.5
+on:
+  workflow_dispatch:
+    inputs:
+      draft_id:
+        description: 'Exact GitHub draft release ID containing the checked v1.2.5 inventory'
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: xjaus-v125-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'perjesus111-hub/xjaus' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected
+    environment: xjaus-release
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Verify draft bytes, publish, and verify the public downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_DRAFT_ID: ${{ inputs.draft_id }}
+        run: python3 scripts/publish-v125.py publish "$RELEASE_DRAFT_ID"

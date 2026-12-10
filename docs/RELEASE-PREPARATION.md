@@ -1,5 +1,7 @@
 # Release preparation: validation only, publishing disabled
 
+The general validation workflow remains nonpublishing. For the explicitly scoped XJAUS v1.2.5 exception only, see [Protected v1.2.5 publication](release-v125-runbook.md).
+
 This document is a design and limitation record, not authorization. There is no release job or publishing entry point in the validation workflow. The experimental local publisher remains disabled. Do not merge, create/move release tags, sign, create releases, or upload assets without separate owner authorization.
 
 ## Separate decisions and identities
