@@ -1,0 +1,42 @@
+{
+  "version": "v1.2.5",
+  "status": "candidate-inventory-only",
+  "assets": [
+    {
+      "name": "XJAUS-1.2.5-AppImage-runtime-source-and-relink.tar.gz",
+      "size": 104593142,
+      "sha256": "48f946f2bb8c036b06caa7effe40ab7116374f5902bb4f84bc67f4680cdf5c4c",
+      "applicationBuildCommit": null
+    },
+    {
+      "name": "XJAUS-1.2.5-linux-amd64.deb",
+      "size": 104249876,
+      "sha256": "783dd80cb80e63d27559538bda078441d4eb08a9f5db531bae76fedc326980d0",
+      "applicationBuildCommit": "7e03188a499261fef503a1f223feea091a0bb6a5"
+    },
+    {
+      "name": "XJAUS-1.2.5-linux-x86_64.rpm",
+      "size": 93164077,
+      "sha256": "d9e0ca728fb3c45d01aefa91852e91f5957f0c42dc54a638d020af693b66a819",
+      "applicationBuildCommit": "7e03188a499261fef503a1f223feea091a0bb6a5"
+    },
+    {
+      "name": "XJAUS-1.2.5-win-x64-setup.exe",
+      "size": 115222887,
+      "sha256": "96583d99cefd4c12d4a2192022a68cb718194cc0c90a8a845408a89a1bf5f6ab",
+      "applicationBuildCommit": "6002f0612b4d7c52722f17667650bfbbb6a194a5"
+    },
+    {
+      "name": "XJAUS-1.2.5-win-x64-setup.msi",
+      "size": 396995584,
+      "sha256": "15e3c96019a53eb962e2b4990f6d95fcb4975a7fdaa3b330b0960734eabdbb9c",
+      "applicationBuildCommit": "6002f0612b4d7c52722f17667650bfbbb6a194a5"
+    },
+    {
+      "name": "XJAUS-1.2.5-x86_64.AppImage",
+      "size": 122418287,
+      "sha256": "49fd5d1d37e558f7637e243ad2d821252730b533d73245eb097b974daea849a7",
+      "applicationBuildCommit": "7e03188a499261fef503a1f223feea091a0bb6a5"
+    }
+  ]
+}
