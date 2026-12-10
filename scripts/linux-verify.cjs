@@ -61,8 +61,7 @@ function verifyPackagedLicense(artifact, ext, expected, run = spawnSync) {
 exports.verifyPackagedLicense = verifyPackagedLicense;
 
 // Query archived metadata, not the mode/owner of a locally extracted copy.
-function verifyDesktopEntry(artifact, ext, run = spawnSync) {
-  const member = '/usr/share/applications/io.github.xjaus.xjaus.desktop';
+function publicDesktopFiles(artifact, ext, members, label, run) {
   const rpm = ext === 'rpm';
   const [tool, args] = rpm
     ? ['rpm', ['-qp', '--qf', '[%{FILENAMES}\t%{FILEMODES:perms}\t%{FILEUSERNAME}\t%{FILEGROUPNAME}\n]', artifact]]
@@ -70,12 +69,22 @@ function verifyDesktopEntry(artifact, ext, run = spawnSync) {
   const result = run(tool, args, {encoding:'utf8', timeout:120000, env:{...process.env, LC_ALL:'C'}});
   assert.equal(result.status, 0, `${ext} desktop listing failed: ${result.error || result.stderr}`);
   const lines = result.stdout.split(/\r?\n/);
-  const entries = rpm ? lines.filter(line => line.startsWith(`${member}\t`))
-    : lines.filter(line => line.includes(` .${member}`) && line.split(` .${member}`)[1].match(/^(?:$| -> | link to )/));
-  const valid = rpm ? entries[0] === `${member}\t-rw-r--r--\troot\troot`
-    : /^-rw-r--r--\s+(?:root\/root|0\/0)\s/.test(entries[0]) && entries[0].endsWith(` .${member}`);
-  assert.ok(entries.length === 1 && valid, `${ext} desktop entry must be a unique root:root regular file with mode 0644`);
+  for (const member of members) {
+    const entries = rpm ? lines.filter(line => line.startsWith(`${member}\t`))
+      : lines.filter(line => line.includes(` .${member}`) && /^(?:$| -> | link to )/.test(line.split(` .${member}`)[1]));
+    const valid = rpm ? entries[0] === `${member}\t-rw-r--r--\troot\troot`
+      : /^-rw-r--r--\s+(?:root\/root|0\/0)\s/.test(entries[0]) && entries[0].endsWith(` .${member}`);
+    assert.ok(entries.length === 1 && valid, `${ext} ${label} ${member} must be a unique root:root regular file with mode 0644`);
+  }
 }
+function verifyDesktopEntry(artifact, ext, run = spawnSync) {
+  publicDesktopFiles(artifact, ext, ['/usr/share/applications/io.github.xjaus.xjaus.desktop'], 'desktop entry', run);
+}
+function verifyDesktopIcons(artifact, ext, run = spawnSync) {
+  const members = [32, 64, 128, 256, 512].map(n => `/usr/share/icons/hicolor/${n}x${n}/apps/xjaus.png`);
+  publicDesktopFiles(artifact, ext, members, 'desktop icon', run);
+}
+exports.verifyDesktopIcons = verifyDesktopIcons;
 exports.verifyDesktopEntry = verifyDesktopEntry;
 
 function verifyDebLibc(artifact, run = spawnSync) {
@@ -117,7 +126,10 @@ function verifyArtifacts(files, gate, verifyAppImage = extractAndVerifyLauncher,
       for (const {file, snapshot} of artifacts) {
         const ext = path.extname(file).slice(1);
         verifyPackagedLicense(snapshot, ext, expectedLicense);
-        if (ext === 'rpm' || ext === 'deb') verifyDesktopEntry(snapshot, ext);
+        if (ext === 'rpm' || ext === 'deb') {
+          verifyDesktopEntry(snapshot, ext);
+          verifyDesktopIcons(snapshot, ext);
+        }
         if (ext === 'deb') verifyDebLibc(snapshot);
         if (ext === 'rpm') verifyRpmGlibc(snapshot);
       }
@@ -153,7 +165,7 @@ fs.rmSync(path.join(output, 'SHA256SUMS'), {force:true});
 const resources = path.join(output, 'linux-unpacked/resources');
 const binary = backendPath({ isPackaged: true, resourcesPath: resources, platform: 'linux' });
 assert.equal(fs.statSync(binary).mode & 0o777, 0o755);
-const source = fs.readFileSync(path.join(root, 'src-tauri/target/release/xjaus_backend'));
+const source = fs.readFileSync(path.join(root, 'backend-linux/target/x86_64-unknown-linux-gnu/release/xjaus_backend'));
 assert.deepEqual(fs.readFileSync(binary), source);
 const asar = require('@electron/asar');
 const archive = path.join(resources, 'app.asar');

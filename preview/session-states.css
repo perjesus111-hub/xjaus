@@ -1,0 +1,8 @@
+#session-example { width: min(42rem, calc(100% - 3rem)); margin: auto; padding-block: clamp(2rem, 8vh, 6rem); }
+#session-example h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.75rem); }
+#session-example p, #session-example ul { color: var(--text-secondary); line-height: 1.55; }
+#session-example label { display: block; margin-block: 2rem .5rem; font-weight: 600; }
+#session-example select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--bg-card); color: var(--text); font: inherit; }
+.session-example-result { margin-top: 2rem; padding: 1rem 1.25rem; border-inline-start: 3px solid var(--gold); background: var(--bg-card); }
+.session-example-result h2, .session-example-result ul { margin: 0; }
+.session-example-result ul { padding-inline-start: 1.25rem; }

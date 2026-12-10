@@ -4,6 +4,14 @@ All notable changes to XJAUS are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.2.5] - Unreleased
+
+### Changed
+
+- Refine sign-in and Home presentation, and keep the offline stream dialog usable on shorter windows.
+- Isolate Linux sidecar packaging dependencies and add pinned offline build and native packaging tooling.
+- Align application version to 1.2.5 across npm, Tauri, and the Rust sidecar manifests and locks.
+
 ## [1.2.4] - 2026-11-23
 
 ### Changed

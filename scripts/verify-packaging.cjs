@@ -258,3 +258,36 @@ test('snapshot gate rejects the real RPM without the GLIBC_2.39 capability', {sk
   assert.equal(fs.existsSync(gate), false);
  } finally {fs.rmSync(out, {recursive:true, force:true});}
 });
+
+
+test('FPM stages a public copy of a private PNG without changing the source', async () => {
+ const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+ const {stagePublicIcon} = require('./fpm-public-icon.cjs');
+ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'xjaus-icon-'));
+ try {
+  const source = path.join(dir, 'private.png');
+  const dest = path.join(dir, 'staged.png');
+  fs.writeFileSync(source, 'icon bytes', {mode:0o600});
+  await stagePublicIcon(source, dest);
+  assert.equal(fs.statSync(source).mode & 0o777, 0o600);
+  assert.equal(fs.statSync(dest).mode & 0o777, 0o644);
+  assert.deepEqual(fs.readFileSync(dest), fs.readFileSync(source));
+ } finally {fs.rmSync(dir,{recursive:true,force:true});}
+});
+
+for (const ext of ['rpm', 'deb']) {
+ test(`${ext} gate requires all five unique public hicolor icons`, () => {
+  const {verifyDesktopIcons} = require('./linux-verify.cjs');
+  const members = [32,64,128,256,512].map(n => `/usr/share/icons/hicolor/${n}x${n}/apps/xjaus.png`);
+  const entry = (member, mode = '-rw-r--r--') => ext === 'rpm'
+   ? `${member}\t${mode}\troot\troot`
+   : `${mode} root/root 253 2026-11-19 14:18 .${member}`;
+  const valid = members.map(member => entry(member));
+  const check = lines => verifyDesktopIcons('fixture', ext, () => ({status:0, stdout:lines.join('\n')}));
+  assert.doesNotThrow(() => check(valid));
+  for (const invalid of [valid.slice(1), [...valid, valid[0]], [...valid.slice(1), entry(members[0], '-rw-------')],
+    [...valid.slice(1), entry(members[0], 'lrwxrwxrwx')]]) {
+   assert.throws(() => check(invalid), /icon.*0644/);
+  }
+ });
+}

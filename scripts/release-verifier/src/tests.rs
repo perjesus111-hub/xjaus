@@ -87,7 +87,7 @@ fn rejects_signed_noncanonical_records() {
     for name in [
         NAMES[0],
         "../XJAUS-1.2.3-linux-x86_64.rpm",
-        "linux/XJAUS-1.2.4-linux-x86_64.rpm",
+        "linux/XJAUS-1.2.5-linux-x86_64.rpm",
     ] {
         let mut bad = records.clone();
         bad[1].name = name;

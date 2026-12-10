@@ -1,0 +1,1 @@
+{"bin":{"lab-fixture":"seed.txt"},"name":"lab-fixture","scripts":{"postinstall":"LAB_COPY_SEED_V1"},"seed":"INERT LAB DATA\n","version":"0.0.0"}

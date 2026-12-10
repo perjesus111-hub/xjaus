@@ -12,3 +12,7 @@ it('retains a visible keyboard outline for settings selects',()=>{
  const css=readFileSync(new URL('./styles.css',import.meta.url),'utf8');
  expect(css).not.toMatch(/select:focus\s*\{\s*outline:\s*none/);
 });
+it('stops the OAuth redirect spinner when reduced motion is requested',()=>{
+ const html=readFileSync(new URL('../public/login.html',import.meta.url),'utf8');
+ expect(html).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*\.spinner\s*\{\s*animation:\s*none/);
+});

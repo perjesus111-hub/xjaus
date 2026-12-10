@@ -4,10 +4,10 @@ i18n.setPreference('es');
 import { afterEach, expect, it, vi } from 'vitest';
 import { showStreamLoading, disposeStreamLoading } from './loading-presentation';
 const homeTips = [
- '💡 Consejo: Para una experiencia óptima de juego remoto, se recomienda que tu Xbox esté conectada por cable Ethernet a tu router.',
- "💡 Consejo: Puedes despertar y apagar tu consola de forma remota configurando tu Xbox en modo de energía 'Suspensión'.",
- '💡 Consejo: La transmisión local se beneficia enormemente de una red Wi-Fi de 5 GHz o superior.',
- '💡 Consejo: Puedes usar cualquier control de Xbox compatible por Bluetooth o USB para controlar tu consola desde aquí.',
+ 'Consejo: Para una experiencia óptima de juego remoto, se recomienda que tu Xbox esté conectada por cable Ethernet a tu router.',
+ "Consejo: Puedes despertar y apagar tu consola de forma remota configurando tu Xbox en modo de energía 'Suspensión'.",
+ 'Consejo: La transmisión local se beneficia enormemente de una red Wi-Fi de 5 GHz o superior.',
+ 'Consejo: Puedes usar cualquier control de Xbox compatible por Bluetooth o USB para controlar tu consola desde aquí.',
 ];
 it('home rotates its four exact tips and clears pending fades on replacement and disposal', () => {
  vi.useFakeTimers(); vi.spyOn(Math,'random').mockReturnValue(0);

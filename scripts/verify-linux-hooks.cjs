@@ -19,7 +19,7 @@ function inertHook(format, phase) {
 for (const [format, phase, scenario, args] of [
   ['deb', 'afterInstall', 'install alongside legacy files', ['configure']],
   ['deb', 'afterInstall', 'upgrade', ['configure', '1.2.3']],
-  ['deb', 'afterRemove', 'old package upgrade callback', ['upgrade', '1.2.4']],
+  ['deb', 'afterRemove', 'old package upgrade callback', ['upgrade', '1.2.5']],
   ['deb', 'afterRemove', 'remove', ['remove']],
   ['deb', 'afterRemove', 'purge', ['purge']],
   ['deb', 'afterRemove', 'partial failure', ['abort-install']],
