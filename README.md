@@ -15,6 +15,8 @@ XJAUS is an independent desktop client for Xbox Cloud Gaming and Xbox Remote Pla
 - [License and acknowledgments](#license-and-acknowledgments)
 - [Disclaimer](#disclaimer)
 
+> **v1.2.5 is in validation.** Linux and Windows packages are being prepared. See the [changelog](CHANGELOG.md#125---unreleased) for changes and test coverage. The latest public download remains v1.2.4.
+
 ## 1.2.4 status
 
 - **State:** Released v1.2.4 (2026-11-23). Linux packages published; Windows installers configured but not natively validated.

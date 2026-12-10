@@ -1,0 +1,97 @@
+name: Windows installer QA (no publication)
+on:
+  push:
+    branches: [release/v1.2.5-notes-and-qa]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: 7e03188a499261fef503a1f223feea091a0bb6a5
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          toolchain: '1.96.0'
+          targets: x86_64-pc-windows-gnu
+      - name: Locate MinGW linker and objdump
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $known = @('C:\mingw64\bin', 'C:\msys64\mingw64\bin')
+          $available = @($known | Where-Object { Test-Path (Join-Path $_ 'x86_64-w64-mingw32-gcc.exe') })
+          if ($available.Count -gt 0) {
+            $available[0] | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+          } elseif (-not (Get-Command x86_64-w64-mingw32-gcc -ErrorAction SilentlyContinue)) {
+            throw 'MinGW GNU target toolchain not found'
+          }
+      - name: Build candidate installers locally on the Windows runner
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          npm ci --no-audit --no-fund
+          npx --no-install tsc
+          npx --no-install vite build
+          Copy-Item public/login.html dist/login.html
+          node scripts/build-windows.cjs
+          npx --no-install electron-builder --win --x64 --publish never
+          Get-FileHash release/win/*-setup.exe,release/win/*-setup.msi -Algorithm SHA256
+      - name: Install, start and remove MSI; install and start EXE
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function Run-Installer($Path, $ArgumentLine) {
+            $proc = Start-Process -FilePath $Path -ArgumentList $ArgumentLine -PassThru
+            if (-not $proc.WaitForExit(150000)) {
+              Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
+              throw "Installer timed out: $Path"
+            }
+            if ($proc.ExitCode -ne 0) { throw "Installer exit $($proc.ExitCode): $Path" }
+          }
+          function Test-Window($Path) {
+            $probe = Start-Process -FilePath $Path -PassThru
+            try {
+              for ($i=0; $i -lt 30; $i++) {
+                Start-Sleep -Seconds 1
+                $probe.Refresh()
+                if ($probe.HasExited) { throw "XJAUS quit with exit $($probe.ExitCode)" }
+                if ($probe.MainWindowHandle -ne 0) { Write-Host "XJAUS window visible: $Path"; return }
+              }
+              throw "No XJAUS window: $Path"
+            } finally {
+              if (-not $probe.HasExited) {
+                [void]$probe.CloseMainWindow()
+                if (-not $probe.WaitForExit(8000)) { Stop-Process -Id $probe.Id -Force }
+              }
+            }
+          }
+          $msi = (Resolve-Path release/win/XJAUS-1.2.5-win-x64-setup.msi).Path
+          $exe = (Resolve-Path release/win/XJAUS-1.2.5-win-x64-setup.exe).Path
+          Run-Installer msiexec.exe ('/i "' + $msi + '" /qn /norestart')
+          $msiPaths = @(
+            (Join-Path $env:LOCALAPPDATA 'Programs\XJAUS\XJAUS.exe'),
+            (Join-Path $env:LOCALAPPDATA 'XJAUS\XJAUS.exe'),
+            (Join-Path $env:ProgramFiles 'XJAUS\XJAUS.exe')
+          )
+          $installed = @($msiPaths | Where-Object { Test-Path $_ })
+          if ($installed.Count -ne 1) { throw 'Cannot identify the MSI installed executable' }
+          Test-Window $installed[0]
+          Run-Installer msiexec.exe ('/x "' + $msi + '" /qn /norestart')
+          if (Test-Path $installed[0]) { throw 'MSI uninstall left its executable' }
+          $dest = Join-Path $env:RUNNER_TEMP 'xjaus-nsis-smoke'
+          Run-Installer $exe "/S /D=$dest"
+          $app = Join-Path $dest 'XJAUS.exe'
+          if (-not (Test-Path $app)) { throw 'NSIS did not install XJAUS.exe' }
+          Test-Window $app
