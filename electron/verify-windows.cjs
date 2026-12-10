@@ -18,3 +18,11 @@ test('Windows release declares NSIS and per-user MSI x64 installers with stable 
  assert.match(pkg.build.msi.upgradeCode,/^\{[0-9A-F]{8}-(?:[0-9A-F]{4}-){3}[0-9A-F]{12}\}$/i);
  assert.equal(pkg.build.msi.artifactName,'XJAUS-${version}-win-x64-setup.${ext}');
 });
+
+test('Windows installers include the original XJAUS license', () => {
+  const assert = require('node:assert/strict');
+  const pkg = require('../package.json');
+  assert.ok(pkg.build.win.extraResources.some(
+    ({ from, to, filter }) => from === 'LICENSE' && to === 'LICENSE' && filter === undefined,
+  ), 'Both Windows installer formats must carry the original project LICENSE');
+});

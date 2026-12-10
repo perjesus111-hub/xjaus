@@ -78,6 +78,10 @@
             "xjaus_backend.exe",
             "*.dll"
           ]
+        },
+        {
+          "from": "LICENSE",
+          "to": "LICENSE"
         }
       ]
     },
